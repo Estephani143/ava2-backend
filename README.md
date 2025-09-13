@@ -115,7 +115,6 @@ Backend: `http://localhost:5000`
   ```
   Authorization: Bearer seu_token_jwt
   ```
-
 ---
 
 ## Painel Administrativo  
@@ -125,24 +124,6 @@ Backend: `http://localhost:5000`
 - Exclusão e gerenciamento de agendamentos.  
 
 ---
-
-## Documentação  
-
-- Arquivo **README.md** (este documento).  
-- Endpoints documentados com exemplos de uso.  
-- Deploy do sistema (Heroku, Vercel ou servidor próprio).  
-
----
-
-## Deploy  
-
-Sugestões de deploy:  
-- **Backend (Node.js + MongoDB Atlas)** → Heroku / Render / Railway  
-- **Frontend (Vue.js)** → Vercel / Netlify  
-
----
-
-## Autores  
 
 Desenvolvido como projeto acadêmico para demonstrar a aplicação de:  
 - **Autenticação segura** com JWT.  
