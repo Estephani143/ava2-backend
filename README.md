@@ -1,107 +1,150 @@
-# Sistema de Atendimento Inteligente para Clínicas Médicas
+# Sistema de Atendimento Inteligente para Clínicas Médicas  
 
-## Descrição do Projeto
+Este projeto tem como objetivo informatizar o processo de **agendamento de consultas médicas** em clínicas de pequeno porte, oferecendo uma solução **simples, segura e funcional**, desde a autenticação de usuários até a integração com APIs externas e deploy final.  
 
-Com o avanço da tecnologia na área da saúde, muitas clínicas de pequeno porte buscam soluções simples e eficientes para gerenciar o agendamento de consultas, integrar informações com serviços de terceiros e garantir segurança no acesso de dados. 
+## Funcionalidades  
 
-Este trabalho propõe a criação de uma aplicação funcional que atende a essa necessidade, sendo planejada, desenvolvida e entregue como produto finalizado.
-
----
-
-## Objetivos
-
-Uma clínica médica deseja informatizar seu processo de agendamento de consultas. Para isso, precisa de um sistema que permita:
-
-- Cadastro e login seguro de usuários (pacientes e secretários).
-- Agendamento de consultas com verificação de horário disponível.
-- Consulta automática de endereço pelo CEP informado.
-- Integração com uma API de clima para alertar se há previsão de chuva no dia da consulta.
-- Um painel administrativo para gerenciamento dos atendimentos.
-
-O sistema é entregue funcional, com deploy e documentação completa.
+- **Cadastro e login seguro** de usuários (pacientes e secretários) com autenticação JWT.  
+- **Agendamento de consultas** com verificação de horários disponíveis.  
+- **Consulta automática de endereço** pelo CEP informado (API ViaCEP).  
+- **Integração com API de clima** (OpenWeatherMap) para alertar se haverá chuva no dia da consulta.  
+- **Painel administrativo** para gerenciamento dos atendimentos.  
 
 ---
 
-## Tecnologias Utilizadas
+## Tecnologias Utilizadas  
 
-- **Frontend:** Vue.js, Vue Router, Axios  
-- **Backend:** Node.js, Express, Mongoose  
-- **Banco de Dados:** MongoDB Atlas  
-- **Autenticação:** JWT (JSON Web Token)  
-- **APIs Externas:** ViaCEP (CEP), OpenWeatherMap (Previsão do tempo)
+### Backend (Node.js + Express)  
+- Node.js  
+- Express.js  
+- MongoDB + Mongoose  
+- JWT (JSON Web Token) para autenticação  
+- Axios (requisições para APIs externas)  
+
+### Frontend (Vue.js)  
+- Vue.js 3  
+- Vue Router  
+- Axios (consumo da API do backend)  
+- TailwindCSS / Bootstrap (se utilizado no seu projeto)  
 
 ---
 
-## Estrutura do Projeto
+## Estrutura do Projeto  
 
-
+```
 projeto-clinica/
+│── backend/          # Código do servidor Node.js
+│   ├── src/
+│   │   ├── controllers/   # Lógica de negócio
+│   │   ├── models/        # Modelos do MongoDB
+│   │   ├── routes/        # Definição das rotas da API
+│   │   ├── middlewares/   # Autenticação JWT
+│   │   └── server.js      # Arquivo principal do backend
 │
-├── backend/ # API REST com Node.js e Express
-│ ├── controllers/ # Lógica das rotas
-│ ├── models/ # Modelos Mongoose
-│ ├── routes/ # Rotas da API
-│ ├── server.js # Servidor principal
-│ └── .env # Variáveis de ambiente (não versionado)
+│── frontend/         # Código do cliente Vue.js
+│   ├── src/
+│   │   ├── components/    # Componentes Vue
+│   │   ├── views/         # Telas (Login, Cadastro, Agendamento, Painel)
+│   │   ├── router/        # Configuração do Vue Router
+│   │   └── App.vue
 │
-└── frontend/ # Aplicação frontend em Vue.js
-├── src/
-│ ├── views/ # Telas do sistema (Login, Cadastro, Agendamento, Admin)
-│ ├── router/ # Configuração de rotas
-│ ├── assets/ # Arquivos estáticos (CSS, imagens)
-│ └── main.js # Entrada da aplicação Vue
-└── package.json
-
+└── README.md         # Documentação do projeto
+```
 
 ---
 
-## Como Rodar o Projeto
+## Como Rodar o Projeto  
 
-### Pré-requisitos
+### Backend  
 
-- Node.js instalado  
-- Conta ativa no MongoDB Atlas com cluster configurado  
-- Chaves para APIs externas configuradas no backend (se aplicável)  
+1. Acesse a pasta do backend:  
+   ```bash
+   cd backend
+   ```
+2. Instale as dependências:  
+   ```bash
+   npm install
+   ```
+3. Configure as variáveis de ambiente (`.env`):  
+   ```env
+   PORT=5000
+   MONGO_URI=mongodb://localhost:27017/clinica
+   JWT_SECRET=sua_chave_secreta
+   WEATHER_API_KEY=sua_chave_openweathermap
+   ```
+4. Inicie o servidor:  
+   ```bash
+   npm start
+   ```
 
-### Backend
+---
 
-1. Navegue até a pasta do backend:
+### Frontend  
 
-cd backend
+1. Acesse a pasta do frontend:  
+   ```bash
+   cd frontend
+   ```
+2. Instale as dependências:  
+   ```bash
+   npm install
+   ```
+3. Inicie a aplicação Vue:  
+   ```bash
+   npm run serve
+   ```
 
+A aplicação ficará disponível em:  
+Frontend: `http://localhost:8080`  
+Backend: `http://localhost:5000`  
 
-Instale as dependências:
+---
 
-npm install
+## Integrações Externas  
 
+- **ViaCEP** → Preenchimento automático de endereço pelo CEP informado.  
+- **OpenWeatherMap** → Verificação de clima no dia da consulta (alerta de chuva).  
 
-Configure o arquivo .env com as variáveis necessárias:
+---
 
-PORT=3000
-JWT_SECRET=seu_segredo_jwt
-MONGO_URI=sua_uri_mongodb_atlas
+## Autenticação JWT  
 
+- Usuários fazem login e recebem um **token JWT**.  
+- Esse token deve ser enviado no **header Authorization** em todas as requisições protegidas.  
+- Exemplo:  
+  ```
+  Authorization: Bearer seu_token_jwt
+  ```
 
-Inicie o servidor:
+---
 
-npm start
+## Painel Administrativo  
 
-Frontend
+- Listagem de consultas agendadas.  
+- Filtros por paciente e data.  
+- Exclusão e gerenciamento de agendamentos.  
 
-Navegue até a pasta do frontend:
+---
 
-cd frontend
+## Documentação  
 
+- Arquivo **README.md** (este documento).  
+- Endpoints documentados com exemplos de uso.  
+- Deploy do sistema (Heroku, Vercel ou servidor próprio).  
 
-Instale as dependências:
+---
 
-npm install
+## Deploy  
 
+Sugestões de deploy:  
+- **Backend (Node.js + MongoDB Atlas)** → Heroku / Render / Railway  
+- **Frontend (Vue.js)** → Vercel / Netlify  
 
-Inicie o servidor de desenvolvimento:
+---
 
-npm run serve
+## Autores  
 
-
-Acesse o frontend via http://localhost:8080 (ou porta indicada no terminal).
-# ava2-backend
+Desenvolvido como projeto acadêmico para demonstrar a aplicação de:  
+- **Autenticação segura** com JWT.  
+- **Integração com APIs externas** (ViaCEP + OpenWeatherMap).  
+- **Boas práticas de desenvolvimento web**.  
